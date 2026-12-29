@@ -27,3 +27,26 @@ repo:temp-2026-1/parts-unlimited is:issue type:Epic
 ```
 repo:temp-2026-1/parts-unlimited is:issue label:"External integrations"
 ```
+
+## Фильтры представлений Projects v2
+
+Эти фильтры вставляются в поле Filter представления доски Projects #1 в UI (создать/сохранить представление через API GitHub нельзя):
+
+- **WIP-контроль колонки «Утверждено QA»** (лимит 1 элемент):
+  ```
+  status:"Утверждено QA"
+  ```
+  Ссылка на доску: https://github.com/orgs/temp-2026-1/projects/1/views
+  Проверка лимита скриптом: `python3 -I scripts/check_wip.py` (код возврата 1, если элементов больше 1).
+- **План поставки «Поставка Веб-приложения»** (только незавершённые элементы PUL-Web):
+  ```
+  label:"PUL-Web" -status:"Done"
+  ```
+- **Roadmap по дорожке «Ускоренная»**:
+  ```
+  "Дорожка":"Ускоренная"
+  ```
+- **Открытые элементы команды External integrations**:
+  ```
+  label:"External integrations" -status:"Done"
+  ```
